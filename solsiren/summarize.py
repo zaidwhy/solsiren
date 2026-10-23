@@ -102,6 +102,15 @@ def main(advisories_path: Path, out_dir: Path, chat_fn=chat) -> int:
             row = json.loads(line)
             done[row["code"]] = row
 
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    def flush() -> None:
+        tmp = out_path.with_suffix(".jsonl.tmp")
+        with tmp.open("w", encoding="utf-8", newline="\n") as out:
+            for code in sorted(done):
+                out.write(json.dumps(done[code], ensure_ascii=False) + "\n")
+        tmp.replace(out_path)
+
     generated = rejected = 0
     spent = 0.0
     try:
@@ -119,13 +128,14 @@ def main(advisories_path: Path, out_dir: Path, chat_fn=chat) -> int:
             done[record["code"]] = {"code": record["code"], "source_sha256": record["source_sha256"],
                                     "model": MODEL, "summary": summary}
             generated += 1
+            if generated % 10 == 0:
+                flush()  # checkpoint so a mid-run API failure never loses progress
     except BudgetExceeded as stop:
         print(f"budget: {stop}")
-
-    out_dir.mkdir(parents=True, exist_ok=True)
-    with out_path.open("w", encoding="utf-8", newline="\n") as out:
-        for code in sorted(done):
-            out.write(json.dumps(done[code], ensure_ascii=False) + "\n")
+    except urllib.error.HTTPError as api_error:
+        print(f"stopped on API error {api_error.code} ({api_error.reason}); progress saved")
+    finally:
+        flush()
 
     attempted = generated + rejected
     rate = f"{rejected / attempted:.1%}" if attempted else "n/a"

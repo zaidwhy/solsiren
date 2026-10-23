@@ -8,3 +8,5 @@ cache/
 # Generated data stays local until CERT-In grants reuse permission.
 data/
 smoke*
+data/advisories-2026.jsonl
+summarize-*.log

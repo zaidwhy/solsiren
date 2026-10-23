@@ -22,10 +22,16 @@ CERT-In advisory issue date vs CISA KEV dateAdded, same CVE, earliest CERT-In ad
 - Long right tail (mean +34.8): CERT-In sometimes warns on disclosure years before a CVE is ever marked exploited (max +1559d); the worst late case is -626d (CVE-2022-0543, a real late bundled advisory, not a data bug).
 - PHP2Shell (CVE-2026-109618/109619) is NOT in KEV as of this catalog: the most-hyped bug of the week has no CISA-confirmed exploitation. Good post angle.
 
-## Next
+## Summaries
 
-1. Grounded LLM summaries over the full set (plan step 6): wire the model call behind the USD 0.50 cap, report the rejection rate.
-2. Daily GitHub Action (step 7): incremental crawl of the current year + KEV refresh + record rebuild.
-3. Publish after the CERT-In email gate (step 8).
+`solsiren/summarize.py`: grounded one-line summaries via OpenRouter (model/cap env-overridable), grounding gate + one retry, 429 backoff, incremental checkpoint every 10. Live-verified on real advisories, high quality, 0 rejected on the smoke set. OpenRouter key was near-empty on 2026-10-23 (~$0.077 of $2.10 left), so running 2026 only (574 records) for now; flash-lite routes near-free. Full-history backfill waits on a top-up.
+
+## Next (in order)
+
+1. (running) Summarise 2026: `SOLSIREN_CAP_USD=1.20 python -m solsiren.summarize data/advisories-2026.jsonl data`.
+2. HOLD until CERT-In replies to the permission email AND key is topped up:
+   - Daily GitHub Action (step 7): incremental crawl of the current year + KEV refresh + record rebuild + summarise new codes.
+   - Full-history summary backfill.
+   - Publish (step 8): repo public + Hugging Face dataset.
 
 Plan with probe notes: kept in the session scratchpad; the decisions that matter are copied above and in the README.
