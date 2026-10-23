@@ -7,3 +7,4 @@ crawl-*.log
 cache/
 # Generated data stays local until CERT-In grants reuse permission.
 data/
+smoke*
