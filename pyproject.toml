@@ -1,0 +1,13 @@
+[project]
+name = "solsiren"
+version = "0.1.0"
+description = "CERT-In advisories as structured, source-verifiable data"
+requires-python = ">=3.12"
+dependencies = ["beautifulsoup4==4.15.0"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "jsonschema==4.26.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

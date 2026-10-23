@@ -1,0 +1,6 @@
+.venv/
+snapshots/
+__pycache__/
+*.pyc
+crawl-*.log
+*.egg-info/
