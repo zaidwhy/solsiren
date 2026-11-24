@@ -1,5 +1,8 @@
 # solsiren
 
+![](.github/hero.webp)
+
+
 When the Sun flares, the light arrives in minutes and the storm a day or more later. Advisories
 work the same way: CERT-In warns, and some time later the world confirms the flaw is being
 exploited. solsiren measures that gap. It turns CERT-In vulnerability notes (CIVN) and advisories
