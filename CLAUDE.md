@@ -38,6 +38,7 @@ snapshots/  fetched pages (gitignored)   data/  JSONL output (gitignored)   cach
 ## Gotchas
 
 - CERT-In returns HTTP 200 for unknown codes; check the body, not the status.
+- `pyproject.toml` pins `packages = ["solsiren"]`: without it setuptools flat-layout discovery sees data/, cache/, public/ and refuses `pip install -e .`.
 - Crawl is one request per second with a repo-naming User-Agent; never refetch cached pages.
 
 ## Do not
