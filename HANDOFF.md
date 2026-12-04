@@ -1,10 +1,10 @@
 # solsiren handoff
 
-Updated 2026-10-23.
+Updated 2026-12-04.
 
 ## Gate
 
-The repo is private and `data/` is gitignored. Nothing is published until Zaid has emailed webmaster@cert-in.org.in for permission to reproduce advisory facts and told them about the links (CERT-In Copyright and Hyperlinking policies, read 2026-10-23). Dashboard task D-103.
+2026-12-04: repo made public. CERT-In never replied to the permission email (23 Oct) or the follow-ups (30 Oct, 14 Nov, which said silence by 30 Nov means codes, dates, CVE ids and links only). `public/` holds exactly those fields via `solsiren/public.py`; `data/` stays gitignored. If CERT-In ever grants permission, titles, severity and affected products can be added to the export.
 
 ## State
 
@@ -29,9 +29,9 @@ CERT-In advisory issue date vs CISA KEV dateAdded, same CVE, earliest CERT-In ad
 ## Next (in order)
 
 1. (running) Summarise 2026: `SOLSIREN_CAP_USD=1.20 python -m solsiren.summarize data/advisories-2026.jsonl data`.
-2. HOLD until CERT-In replies to the permission email AND key is topped up:
+2. HOLD until the OpenRouter key is topped up (summaries stay local unless CERT-In grants permission):
    - Daily GitHub Action (step 7): incremental crawl of the current year + KEV refresh + record rebuild + summarise new codes.
    - Full-history summary backfill.
-   - Publish (step 8): repo public + Hugging Face dataset.
+   - Publish (step 8): repo public DONE 2026-12-04 (codes, dates, CVE ids, links only). Hugging Face dataset not made; optional.
 
 Plan with probe notes: kept in the session scratchpad; the decisions that matter are copied above and in the README.

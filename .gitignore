@@ -5,7 +5,7 @@ __pycache__/
 crawl-*.log
 *.egg-info/
 cache/
-# Generated data stays local until CERT-In grants reuse permission.
+# Full records stay local; public/ holds only the fields CERT-In's silence allows.
 data/
 smoke*
 data/advisories-2026.jsonl

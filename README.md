@@ -29,7 +29,8 @@ py -3.12 -m venv .venv
   language model. A page the parser cannot read fails loudly with its code; it is not skipped.
 - **Facts, not copies.** Records hold the code, title, dates, severity, affected software, CVE
   and CWE ids and reference links, plus the source URL and the SHA-256 of the page as fetched.
-  Full advisory text is not republished.
+  Full advisory text is not republished, and the published export in `public/` is narrower
+  still: codes, dates, CVE ids and links (see Status).
 - **A missing page is a body, not a status.** CERT-In answers an unknown code with HTTP 200 and
   a placeholder page; the crawler checks the body.
 - **One request per second**, with a User-Agent naming this repo. Pages already fetched are
@@ -77,16 +78,24 @@ exist for 20 records so far.
 
 ## Tests
 
-`.venv\Scripts\python -m pytest -q`: 23 passed in 0.4 s (13 Nov 2026, Windows 11).
+`.venv\Scripts\python -m pytest -q`: 25 passed in 0.4 s (4 Dec 2026, Windows 11).
 
 ## Status
 
-Work in progress and private. `data/` is gitignored. Nothing is published until CERT-In has
-been emailed for permission to reproduce advisory facts and told about the links (their
-Copyright and Hyperlinking policies, read 2026-10-23; draft in `CERT-IN-PERMISSION-EMAIL.md`,
-sent by Zaid). Held until that reply: the daily GitHub Action (incremental crawl, KEV refresh,
-summaries), the full-history summary backfill, and publishing the repo and a Hugging Face
-dataset. Session state is in `HANDOFF.md`.
+Public since 4 Dec 2026, data limited to facts. CERT-In's Copyright Policy asks for permission before
+reproducing its material, so a permission request went to webmaster@cert-in.org.in on 23 Oct 2026, with
+follow-ups on 30 Oct and 14 Nov (text in `CERT-IN-PERMISSION-EMAIL.md`). The last one said that without a
+reply by 30 Nov only advisory codes, dates, CVE ids and links would be published. No reply came.
+
+So `public/` holds exactly that, written by `python -m solsiren.public data/advisories.jsonl data/kev_lag.jsonl public`:
+
+- `public/advisories.jsonl`: 2,845 advisories (CIVN and CIAD, 2021 to 2026), each with code, kind, issue date,
+  CVE ids and the link to its page on cert-in.org.in.
+- `public/kev_lag.jsonl`: 610 CVE pairs with the CERT-In code and date, the CISA KEV date added and the lag in days.
+
+Titles, severity, affected products, CWE ids, reference links and summaries stay local in `data/`
+(gitignored). The crawler and parser are here, so anyone can rebuild the full records from CERT-In's own pages.
+Held for now: the daily GitHub Action and the full-history summary backfill. Session state is in `HANDOFF.md`.
 
 ## Limits
 
@@ -99,4 +108,5 @@ dataset. Session state is in `HANDOFF.md`.
 
 ## License
 
-None chosen. No `LICENSE` file; the dataset's reuse also depends on CERT-In's reply.
+None chosen yet, so no `LICENSE` file. The files in `public/` are facts (codes, dates, CVE ids, links); the
+advisories themselves remain CERT-In's.

@@ -1,6 +1,6 @@
 # CLAUDE.md - solsiren
 
-CERT-In advisories as structured, source-verifiable data, plus a KEV warning-lag study. Private, work in progress, publication gated.
+CERT-In advisories as structured, source-verifiable data, plus a KEV warning-lag study. Public repo; only codes, dates, CVE ids and links are published (see README Status).
 Doc of record: `HANDOFF.md` - read it before changing anything.
 
 ## Run
@@ -10,13 +10,13 @@ Doc of record: `HANDOFF.md` - read it before changing anything.
 | Activate env | `.venv\Scripts\activate` (Python 3.12, `py -3.12 -m venv .venv`) |
 | Install | `.venv\Scripts\python -m pip install -e .[dev]` |
 | Run | `python -m solsiren.crawl <year>`, `.records snapshots data`, `.kev data/advisories.jsonl cache/kev.json data`, `.summarize <jsonl> data` |
-| Tests | `.venv\Scripts\python -m pytest -q` - expected: `23 passed` |
+| Tests | `.venv\Scripts\python -m pytest -q` - expected: `25 passed` |
 | Lint / typecheck | none configured |
 | Build | n/a |
 
 ## Deploy
 
-- Provider: none (local, private repo). No CI. Do not publish: gate is CERT-In's reply to the permission email (`CERT-IN-PERMISSION-EMAIL.md`, sent by Zaid).
+- Provider: GitHub (public repo since 2026-12-04). No CI. CERT-In never answered the permission email (`CERT-IN-PERMISSION-EMAIL.md`), so only `public/` (written by `python -m solsiren.public`) carries data.
 - Secrets (names only): `OPENROUTER_API_KEY` for summaries.
 
 ## Layout
@@ -43,4 +43,4 @@ snapshots/  fetched pages (gitignored)   data/  JSONL output (gitignored)   cach
 ## Do not
 
 - Do not use a language model for field extraction; summaries only, behind the grounding gate.
-- Do not commit `data/` or republish full advisory text.
+- Do not commit `data/` or republish advisory text; `public/` holds only the fields in `solsiren/public.py`.

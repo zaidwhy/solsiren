@@ -1,6 +1,6 @@
 # CERT-In permission email (Zaid sends this himself)
 
-Gate: solsiren does not go public until this is sent and answered. See HANDOFF.md.
+Sent 23 Oct 2026, follow-ups 30 Oct and 14 Nov. No reply by 30 Nov, so only codes, dates, CVE ids and links were published (4 Dec). See HANDOFF.md.
 
 - To: webmaster@cert-in.org.in
 - Cc: advisory@cert-in.org.in, info@cert-in.org.in
